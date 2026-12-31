@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>yeshere — новый год</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    min-height: 100vh;
+    font-family: 'Inter', system-ui, sans-serif;
+    color: #f4f1ff;
+    background:
+      radial-gradient(ellipse at 20% -10%, rgba(255, 214, 120, 0.25), transparent 55%),
+      radial-gradient(ellipse at 85% 15%, rgba(122, 92, 255, 0.30), transparent 50%),
+      linear-gradient(180deg, #0a1030 0%, #150f38 52%, #241039 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow-x: hidden;
+    position: relative;
+    padding: 40px 20px;
+  }
+  .stars, .snow { position: fixed; inset: 0; pointer-events: none; z-index: 1; }
+  .star { position: absolute; width: 2px; height: 2px; background: #fff; border-radius: 50%; animation: twinkle 3s ease-in-out infinite; }
+  @keyframes twinkle { 0%, 100% { opacity: .15; transform: scale(.8); } 50% { opacity: 1; transform: scale(1.4); } }
+  .flake { position: absolute; top: -4vh; color: #fff; animation: fall linear infinite; text-shadow: 0 0 6px rgba(255,255,255,.6); }
+  @keyframes fall { to { transform: translateY(110vh); } }
+  main { position: relative; z-index: 2; max-width: 560px; text-align: center; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 12px; letter-spacing: .28em; text-transform: uppercase;
+    color: #ffe6a3; border: 1px solid rgba(255, 230, 163, .45);
+    border-radius: 999px; padding: 8px 18px; background: rgba(255, 230, 163, .10);
+    margin-bottom: 26px;
+  }
+  h1 {
+    font-family: 'Marck Script', cursive; font-weight: 400;
+    font-size: clamp(2.4rem, 7vw, 3.8rem); line-height: 1.2;
+    color: #ffe9b0; text-shadow: 0 2px 34px rgba(255, 200, 90, .45);
+    margin-bottom: 22px;
+  }
+  .hint-card {
+    margin: 0 auto;
+    padding: 26px 24px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, .06);
+    border: 1px solid rgba(255, 230, 163, .30);
+    backdrop-filter: blur(6px);
+    max-width: 460px;
+  }
+  .hint-card p { font-size: 1.15rem; line-height: 1.75; color: #fff3d6; }
+  .hint-card strong { color: #ffe6a3; }
+  .back {
+    display: inline-block; margin-top: 30px; padding: 13px 26px; border-radius: 14px;
+    background: linear-gradient(160deg, #ffe6a3, #f2c15c 60%, #e0a83b);
+    color: #2a1700; font-weight: 700; text-decoration: none; letter-spacing: .03em;
+    box-shadow: 0 10px 28px rgba(242, 193, 92, .35), inset 0 1px 0 rgba(255,255,255,.55);
+    transition: transform .22s ease, box-shadow .22s ease;
+  }
+  .back:hover { transform: translateY(-3px); box-shadow: 0 16px 34px rgba(242, 193, 92, .45), inset 0 1px 0 rgba(255,255,255,.55); }
+</style>
+</head>
+<body>
+  <div class="stars" id="stars"></div>
+  <div class="snow" id="snow"></div>
+  <main>
+    <div class="badge">✦ &nbsp;правильно&nbsp; ✦</div>
+    <h1>ура! ты нашел<br>правильную кнопку</h1>
+    <div class="hint-card">
+      <p>ищи подарок тут:<br><strong>балкон</strong><br>где то под чем то</p>
+    </div>
+    <a class="back" href="https://astyaromir-rgb.github.io/happynewyear/">вернуться к кнопкам</a>
+  </main>
+<script>
+  const stars = document.getElementById('stars');
+  for (let i = 0; i < 70; i++) {
+    const s = document.createElement('span');
+    s.className = 'star';
+    s.style.left = Math.random() * 100 + 'vw';
+    s.style.top = Math.random() * 65 + 'vh';
+    s.style.animationDelay = (Math.random() * 4) + 's';
+    s.style.animationDuration = (2 + Math.random() * 4) + 's';
+    stars.appendChild(s);
+  }
+  const snow = document.getElementById('snow');
+  for (let i = 0; i < 40; i++) {
+    const f = document.createElement('span');
+    f.className = 'flake';
+    f.textContent = '❄';
+    f.style.left = Math.random() * 100 + 'vw';
+    f.style.fontSize = (10 + Math.random() * 14) + 'px';
+    f.style.opacity = (0.35 + Math.random() * 0.55).toFixed(2);
+    f.style.animationDuration = (7 + Math.random() * 10) + 's';
+    f.style.animationDelay = (-Math.random() * 14) + 's';
+    snow.appendChild(f);
+  }
+</script>
+</body>
+</html>
