@@ -77,6 +77,8 @@
     <a class="back" href="https://astyaromir-rgb.github.io/happynewyear/">вернуться к кнопкам</a>
   </main>
 <script>
+  localStorage.removeItem('ny_attempts');
+
   const stars = document.getElementById('stars');
   for (let i = 0; i < 70; i++) {
     const s = document.createElement('span');
